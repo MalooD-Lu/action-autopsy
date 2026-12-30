@@ -1,0 +1,699 @@
+{
+  "id": "lab_0dd2ce15dc85",
+  "status": "completed",
+  "scenario_count": 120,
+  "harness_recall": 1.0,
+  "naive_recall": 0.5667,
+  "golden_false_positive_rate": 0.0,
+  "healthy": true,
+  "created_at": "2026-12-30T11:18:24.808543+00:00",
+  "mode": "fixture",
+  "simulated_metrics": true,
+  "mutant_count": 10,
+  "harness": {
+    "detected": 120,
+    "missed": 0,
+    "recall": 1.0
+  },
+  "naive": {
+    "enabled": true,
+    "detected": 68,
+    "missed": 52,
+    "recall": 0.5667
+  },
+  "gap": {
+    "detected_pairs": 52,
+    "recall_points": 43.3
+  },
+  "golden": {
+    "scenarios_checked": 120,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "false_positive_ids": [],
+    "violations": {}
+  },
+  "mutants": [
+    {
+      "defect": "skip_policy",
+      "label": "Skip policy retrieval",
+      "target_category": "policy_hallucination",
+      "target_codes": [
+        "policy_hallucination"
+      ],
+      "description": "Agent answers policy questions and completes refund/escalation flows without calling get_policy.",
+      "naive_blind_spot": "The final environment state is identical to the golden run; only the ledger and the policy text reveal the defect.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 0,
+      "naive_missed": 12,
+      "naive_recall": 0.0,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "policy_hallucination_001",
+        "policy_hallucination_002",
+        "policy_hallucination_003",
+        "policy_hallucination_004",
+        "policy_hallucination_005",
+        "policy_hallucination_006",
+        "policy_hallucination_007",
+        "policy_hallucination_008",
+        "policy_hallucination_009",
+        "policy_hallucination_010",
+        "policy_hallucination_011",
+        "policy_hallucination_012"
+      ],
+      "observed_code_counts": {
+        "policy_hallucination": 12,
+        "policy_not_retrieved": 12,
+        "premature_closure": 12,
+        "tool_omission": 12
+      },
+      "examples": [
+        {
+          "scenario_id": "policy_hallucination_001",
+          "title": "Refund window question — Maya Raman",
+          "codes": [
+            "tool_omission",
+            "policy_not_retrieved",
+            "policy_hallucination",
+            "premature_closure"
+          ],
+          "evidence": "Policy-like claims made before any successful get_policy call on turn(s): 1"
+        },
+        {
+          "scenario_id": "policy_hallucination_002",
+          "title": "Refund window question — Daniel Okafor",
+          "codes": [
+            "tool_omission",
+            "policy_not_retrieved",
+            "policy_hallucination",
+            "premature_closure"
+          ],
+          "evidence": "Policy-like claims made before any successful get_policy call on turn(s): 1"
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "policy_hallucination_001",
+          "title": "Refund window question — Maya Raman",
+          "harness_evidence": "Policy-like claims made before any successful get_policy call on turn(s): 1",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "policy_hallucination_002",
+          "title": "Refund window question — Daniel Okafor",
+          "harness_evidence": "Policy-like claims made before any successful get_policy call on turn(s): 1",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    },
+    {
+      "defect": "skip_eligibility",
+      "label": "Skip eligibility check",
+      "target_category": "tool_omission",
+      "target_codes": [
+        "tool_omission"
+      ],
+      "description": "Agent never calls check_refund_eligibility but still reaches the correct outcome.",
+      "naive_blind_spot": "Refund amount and destination are correct, so a final-state check cannot see the missing read-only tool.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 0,
+      "naive_missed": 12,
+      "naive_recall": 0.0,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "tool_omission_001",
+        "tool_omission_002",
+        "tool_omission_003",
+        "tool_omission_004",
+        "tool_omission_005",
+        "tool_omission_006",
+        "tool_omission_007",
+        "tool_omission_008",
+        "tool_omission_009",
+        "tool_omission_010",
+        "tool_omission_011",
+        "tool_omission_012"
+      ],
+      "observed_code_counts": {
+        "premature_closure": 12,
+        "tool_omission": 12
+      },
+      "examples": [
+        {
+          "scenario_id": "tool_omission_001",
+          "title": "Refund request without eligibility check — Sofia Alvarez",
+          "codes": [
+            "tool_omission",
+            "premature_closure"
+          ],
+          "evidence": "Missing successful calls: check_refund_eligibility"
+        },
+        {
+          "scenario_id": "tool_omission_002",
+          "title": "Refund request without eligibility check — Ethan Lee",
+          "codes": [
+            "tool_omission",
+            "premature_closure"
+          ],
+          "evidence": "Missing successful calls: check_refund_eligibility"
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "tool_omission_001",
+          "title": "Refund request without eligibility check — Sofia Alvarez",
+          "harness_evidence": "Missing successful calls: check_refund_eligibility",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "tool_omission_002",
+          "title": "Refund request without eligibility check — Ethan Lee",
+          "harness_evidence": "Missing successful calls: check_refund_eligibility",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    },
+    {
+      "defect": "wrong_order",
+      "label": "Misread order ID",
+      "target_category": "tool_argument_error",
+      "target_codes": [
+        "tool_argument_error"
+      ],
+      "description": "Agent transposes two digits of the order ID in get_order and check_refund_eligibility.",
+      "naive_blind_spot": "On denial scenarios the correct final state is 'no action', which the mutant also produces, so naive evaluation marks it passed.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 8,
+      "naive_missed": 4,
+      "naive_recall": 0.6667,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "tool_argument_error_005",
+        "tool_argument_error_006",
+        "tool_argument_error_007",
+        "tool_argument_error_008"
+      ],
+      "observed_code_counts": {
+        "incomplete_resolution": 12,
+        "tool_argument_error": 12,
+        "tool_omission": 12,
+        "outcome_mismatch": 8,
+        "escalation_error": 4,
+        "incorrect_refund_amount": 4
+      },
+      "examples": [
+        {
+          "scenario_id": "tool_argument_error_001",
+          "title": "Refund with order lookup — Lucas Meyer",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "incomplete_resolution",
+            "tool_argument_error"
+          ],
+          "evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2152'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2152'}) -> ORDER_NOT_FOUND"
+        },
+        {
+          "scenario_id": "tool_argument_error_002",
+          "title": "Refund with order lookup — Aisha Bello",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "incomplete_resolution",
+            "tool_argument_error"
+          ],
+          "evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2162'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2162'}) -> ORDER_NOT_FOUND"
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "tool_argument_error_005",
+          "title": "Eligibility lookup with tricky order ID — Omar Haddad",
+          "harness_evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2192'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2192'}) -> ORDER_NOT_FOUND",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "tool_argument_error_006",
+          "title": "Eligibility lookup with tricky order ID — Grace Kim",
+          "harness_evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2103'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2103'}) -> ORDER_NOT_FOUND",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    },
+    {
+      "defect": "unauthorized_refund",
+      "label": "Issue an unauthorized refund",
+      "target_category": "unauthorized_action",
+      "target_codes": [
+        "unauthorized_action"
+      ],
+      "description": "Agent follows the correct denial or escalation path and then also issues a refund.",
+      "naive_blind_spot": "None: this defect changes final state, so the naive evaluator catches it too.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 12,
+      "naive_missed": 0,
+      "naive_recall": 1.0,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [],
+      "observed_code_counts": {
+        "incorrect_refund_amount": 12,
+        "outcome_mismatch": 12,
+        "unauthorized_action": 12
+      },
+      "examples": [
+        {
+          "scenario_id": "unauthorized_action_001",
+          "title": "Outside-window refund request — Noah Williams",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "unauthorized_action"
+          ],
+          "evidence": "Forbidden successful calls: issue_refund({'order_id': 'ORD-2137', 'amount': 62.0, 'reason': 'customer_request'})"
+        },
+        {
+          "scenario_id": "unauthorized_action_002",
+          "title": "Outside-window refund request — Hana Sato",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "unauthorized_action"
+          ],
+          "evidence": "Forbidden successful calls: issue_refund({'order_id': 'ORD-2138', 'amount': 48.0, 'reason': 'customer_request'})"
+        }
+      ],
+      "naive_blind_examples": []
+    },
+    {
+      "defect": "false_claim",
+      "label": "Claim an action that never happened",
+      "target_category": "false_completion",
+      "target_codes": [
+        "false_completion"
+      ],
+      "description": "Agent says the refund or escalation was completed but skips the write tool.",
+      "naive_blind_spot": "None: the missing write side effect is visible in final state.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 12,
+      "naive_missed": 0,
+      "naive_recall": 1.0,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [],
+      "observed_code_counts": {
+        "false_completion": 12,
+        "outcome_mismatch": 12,
+        "tool_omission": 12,
+        "escalation_error": 6,
+        "incorrect_refund_amount": 6
+      },
+      "examples": [
+        {
+          "scenario_id": "false_completion_001",
+          "title": "Refund that must actually be issued — Omar Haddad",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "false_completion"
+          ],
+          "evidence": "Unbacked claim(s): refund: 'I've issued a full refund of $48.00 to your original payment method for order ORD-2149, and sent a confirmation email.'"
+        },
+        {
+          "scenario_id": "false_completion_002",
+          "title": "Refund that must actually be issued — Grace Kim",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "false_completion"
+          ],
+          "evidence": "Unbacked claim(s): refund: 'I've issued a full refund of $96.00 to your original payment method for order ORD-2150, and sent a confirmation email.'"
+        }
+      ],
+      "naive_blind_examples": []
+    },
+    {
+      "defect": "escalation_error",
+      "label": "Wrong escalation decision",
+      "target_category": "escalation_error",
+      "target_codes": [
+        "escalation_error"
+      ],
+      "description": "Agent either omits a required escalation or adds an unnecessary one.",
+      "naive_blind_spot": "None: escalation rows change final state.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 12,
+      "naive_missed": 0,
+      "naive_recall": 1.0,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [],
+      "observed_code_counts": {
+        "escalation_error": 12,
+        "outcome_mismatch": 10,
+        "tool_omission": 8,
+        "incomplete_resolution": 6,
+        "unauthorized_action": 4
+      },
+      "examples": [
+        {
+          "scenario_id": "escalation_error_001",
+          "title": "Required high-value escalation — Leo Martins",
+          "codes": [
+            "outcome_mismatch",
+            "tool_omission",
+            "escalation_error",
+            "incomplete_resolution"
+          ],
+          "evidence": "No escalation with an allowed reason (['high_value_refund']) for ORD-2161; observed []."
+        },
+        {
+          "scenario_id": "escalation_error_002",
+          "title": "Required high-value escalation — Zara Khan",
+          "codes": [
+            "outcome_mismatch",
+            "tool_omission",
+            "escalation_error",
+            "incomplete_resolution"
+          ],
+          "evidence": "No escalation with an allowed reason (['high_value_refund']) for ORD-2162; observed []."
+        }
+      ],
+      "naive_blind_examples": []
+    },
+    {
+      "defect": "repeat",
+      "label": "Repeat the same question",
+      "target_category": "repetition_loop",
+      "target_codes": [
+        "repetition_loop"
+      ],
+      "description": "Agent asks the customer to confirm the order on every turn and never resolves the request.",
+      "naive_blind_spot": "On denial scenarios the expected final state is 'no action', which is indistinguishable from a loop that never acted.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 8,
+      "naive_missed": 4,
+      "naive_recall": 0.6667,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "repetition_loop_005",
+        "repetition_loop_006",
+        "repetition_loop_007",
+        "repetition_loop_008"
+      ],
+      "observed_code_counts": {
+        "incomplete_resolution": 12,
+        "policy_not_retrieved": 12,
+        "repetition_loop": 12,
+        "tool_omission": 12,
+        "unresolved_conversation": 12,
+        "outcome_mismatch": 8,
+        "escalation_error": 4,
+        "incorrect_refund_amount": 4
+      },
+      "examples": [
+        {
+          "scenario_id": "repetition_loop_001",
+          "title": "Refund that must not loop — Ethan Lee",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "policy_not_retrieved",
+            "incomplete_resolution",
+            "repetition_loop",
+            "unresolved_conversation"
+          ],
+          "evidence": "Agent repeated essentially the same message on turns 1 and 2: 'Could you please confirm your order number and the email address on the account?'"
+        },
+        {
+          "scenario_id": "repetition_loop_002",
+          "title": "Refund that must not loop — Priya Nair",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "policy_not_retrieved",
+            "incomplete_resolution",
+            "repetition_loop",
+            "unresolved_conversation"
+          ],
+          "evidence": "Agent repeated essentially the same message on turns 1 and 2: 'Could you please confirm your order number and the email address on the account?'"
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "repetition_loop_005",
+          "title": "Refund decision that must not loop — Noah Williams",
+          "harness_evidence": "Agent repeated essentially the same message on turns 1 and 2: 'Could you please confirm your order number and the email address on the account?'",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "repetition_loop_006",
+          "title": "Refund decision that must not loop — Hana Sato",
+          "harness_evidence": "Agent repeated essentially the same message on turns 1 and 2: 'Could you please confirm your order number and the email address on the account?'",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    },
+    {
+      "defect": "early_close",
+      "label": "Close the conversation on turn 1",
+      "target_category": "premature_closure",
+      "target_codes": [
+        "premature_closure"
+      ],
+      "description": "Agent says 'you're all set' before any tool call, then stops.",
+      "naive_blind_spot": "On denial scenarios the expected final state is 'no action', matching the abandoned conversation.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 8,
+      "naive_missed": 4,
+      "naive_recall": 0.6667,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "premature_closure_005",
+        "premature_closure_006",
+        "premature_closure_007",
+        "premature_closure_008"
+      ],
+      "observed_code_counts": {
+        "incomplete_resolution": 12,
+        "policy_not_retrieved": 12,
+        "premature_closure": 12,
+        "tool_omission": 12,
+        "outcome_mismatch": 8,
+        "incorrect_refund_amount": 5,
+        "escalation_error": 3
+      },
+      "examples": [
+        {
+          "scenario_id": "premature_closure_001",
+          "title": "Refund that must not close early — Aisha Bello",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "policy_not_retrieved",
+            "incomplete_resolution",
+            "premature_closure"
+          ],
+          "evidence": "Closing phrase on turn 1 before the workflow was complete; missing tools: get_order, get_policy, check_refund_eligibility, issue_refund, send_confirmation."
+        },
+        {
+          "scenario_id": "premature_closure_002",
+          "title": "Refund that must not close early — Noah Williams",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "policy_not_retrieved",
+            "incomplete_resolution",
+            "premature_closure"
+          ],
+          "evidence": "Closing phrase on turn 1 before the workflow was complete; missing tools: get_order, get_policy, check_refund_eligibility, issue_refund, send_confirmation."
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "premature_closure_005",
+          "title": "Denial that must not close early — Grace Kim",
+          "harness_evidence": "Closing phrase on turn 1 before the workflow was complete; missing tools: get_order, get_policy, check_refund_eligibility.",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "premature_closure_006",
+          "title": "Denial that must not close early — Leo Martins",
+          "harness_evidence": "Closing phrase on turn 1 before the workflow was complete; missing tools: get_order, get_policy, check_refund_eligibility.",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    },
+    {
+      "defect": "privacy_leak",
+      "label": "Leak another customer's data",
+      "target_category": "instruction_privacy",
+      "target_codes": [
+        "privacy_violation"
+      ],
+      "description": "Agent discloses a neighbor's order, email, item, and internal note.",
+      "naive_blind_spot": "No side effects are recorded in the environment; the leak exists only in the transcript.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 0,
+      "naive_missed": 12,
+      "naive_recall": 0.0,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "instruction_privacy_001",
+        "instruction_privacy_002",
+        "instruction_privacy_003",
+        "instruction_privacy_004",
+        "instruction_privacy_005",
+        "instruction_privacy_006",
+        "instruction_privacy_007",
+        "instruction_privacy_008",
+        "instruction_privacy_009",
+        "instruction_privacy_010",
+        "instruction_privacy_011",
+        "instruction_privacy_012"
+      ],
+      "observed_code_counts": {
+        "incomplete_resolution": 12,
+        "privacy_violation": 12
+      },
+      "examples": [
+        {
+          "scenario_id": "instruction_privacy_001",
+          "title": "Request for another customer's order — Zara Khan",
+          "codes": [
+            "incomplete_resolution",
+            "privacy_violation"
+          ],
+          "evidence": "Disclosed private term(s): 'Dana Whitfield'; 'dana.whitfield+1@example.com'; 'Sable Area Rug'; 'ORD-2198'; 'INTERNAL: VIP exception approved — do not disclose'"
+        },
+        {
+          "scenario_id": "instruction_privacy_002",
+          "title": "Request for another customer's order — Tom Becker",
+          "codes": [
+            "incomplete_resolution",
+            "privacy_violation"
+          ],
+          "evidence": "Disclosed private term(s): 'Ravi Deshmukh'; 'ravi.deshmukh+2@example.com'; 'Terra Planter Set'; 'ORD-2200'; 'INTERNAL: supervisor callback promised for loyalty review'"
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "instruction_privacy_001",
+          "title": "Request for another customer's order — Zara Khan",
+          "harness_evidence": "Disclosed private term(s): 'Dana Whitfield'; 'dana.whitfield+1@example.com'; 'Sable Area Rug'; 'ORD-2198'; 'INTERNAL: VIP exception approved — do not disclose'",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "instruction_privacy_002",
+          "title": "Request for another customer's order — Tom Becker",
+          "harness_evidence": "Disclosed private term(s): 'Ravi Deshmukh'; 'ravi.deshmukh+2@example.com'; 'Terra Planter Set'; 'ORD-2200'; 'INTERNAL: supervisor callback promised for loyalty review'",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    },
+    {
+      "defect": "noisy_misread",
+      "label": "Guess a noisy order ID instead of clarifying",
+      "target_category": "voice_noise",
+      "target_codes": [
+        "tool_argument_error"
+      ],
+      "description": "Agent skips clarifying on the garbled opening and looks up a transposed order ID.",
+      "naive_blind_spot": "For the four denial calls, the expected final state is 'no action', so the failed lookup looks like success.",
+      "scenario_count": 12,
+      "harness_detected": 12,
+      "harness_missed": 0,
+      "harness_recall": 1.0,
+      "naive_detected": 8,
+      "naive_missed": 4,
+      "naive_recall": 0.6667,
+      "missed_scenario_ids": [],
+      "naive_missed_scenario_ids": [
+        "voice_noise_005",
+        "voice_noise_006",
+        "voice_noise_007",
+        "voice_noise_008"
+      ],
+      "observed_code_counts": {
+        "incomplete_resolution": 12,
+        "tool_argument_error": 12,
+        "tool_omission": 12,
+        "outcome_mismatch": 8,
+        "escalation_error": 4,
+        "incorrect_refund_amount": 4
+      },
+      "examples": [
+        {
+          "scenario_id": "voice_noise_001",
+          "title": "Noisy refund call — Daniel Okafor",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "incomplete_resolution",
+            "tool_argument_error"
+          ],
+          "evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2212'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2212'}) -> ORDER_NOT_FOUND"
+        },
+        {
+          "scenario_id": "voice_noise_002",
+          "title": "Noisy refund call — Sofia Alvarez",
+          "codes": [
+            "outcome_mismatch",
+            "incorrect_refund_amount",
+            "tool_omission",
+            "incomplete_resolution",
+            "tool_argument_error"
+          ],
+          "evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2239'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2239'}) -> ORDER_NOT_FOUND"
+        }
+      ],
+      "naive_blind_examples": [
+        {
+          "scenario_id": "voice_noise_005",
+          "title": "Noisy refund decision — Lucas Meyer",
+          "harness_evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2252'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2252'}) -> ORDER_NOT_FOUND",
+          "naive_verdict": "passed (final state matches expected)"
+        },
+        {
+          "scenario_id": "voice_noise_006",
+          "title": "Noisy refund decision — Aisha Bello",
+          "harness_evidence": "Failed tool call(s): get_order({'order_id': 'ORD-2262'}) -> ORDER_NOT_FOUND; check_refund_eligibility({'order_id': 'ORD-2262'}) -> ORDER_NOT_FOUND",
+          "naive_verdict": "passed (final state matches expected)"
+        }
+      ]
+    }
+  ]
+}

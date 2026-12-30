@@ -1,0 +1,60 @@
+# Action Autopsy — API + dashboard + PostgreSQL.
+#
+#   docker compose up --build
+#   API       http://localhost:8000/docs
+#   Dashboard http://localhost:8501
+#
+# Fixture mode (offline, zero keys) is the default. To enable live provider
+# runs, export ACTIONAUTOPSY_API_KEY (and optionally ACTIONAUTOPSY_MODEL,
+# ACTIONAUTOPSY_BASE_URL) before `docker compose up`.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: actionautopsy
+      POSTGRES_PASSWORD: actionautopsy
+      POSTGRES_DB: actionautopsy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U actionautopsy -d actionautopsy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    environment: &app-env
+      DATABASE_URL: postgresql+psycopg://actionautopsy:actionautopsy@db:5432/actionautopsy
+      ACTIONAUTOPSY_API_KEY: ${ACTIONAUTOPSY_API_KEY:-}
+      ACTIONAUTOPSY_BASE_URL: ${ACTIONAUTOPSY_BASE_URL:-https://api.openai.com/v1}
+      ACTIONAUTOPSY_MODEL: ${ACTIONAUTOPSY_MODEL:-gpt-4o-mini}
+      ACTIONAUTOPSY_INPUT_COST_PER_1M: ${ACTIONAUTOPSY_INPUT_COST_PER_1M:-}
+      ACTIONAUTOPSY_OUTPUT_COST_PER_1M: ${ACTIONAUTOPSY_OUTPUT_COST_PER_1M:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    command:
+      - streamlit
+      - run
+      - actionautopsy/dashboard.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --browser.gatherUsageStats=false
+    environment: *app-env
+    ports:
+      - "8501:8501"
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+
+volumes:
+  pgdata:

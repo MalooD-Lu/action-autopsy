@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Action Autopsy architecture</title>
+  <desc id="desc">Inputs flow into a stateful simulation loop that records an action ledger and transcript. Deterministic evaluators and a mutation lab score the run, then store results for the regression gate, reports, and dashboard/API/CLI.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 26px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .box { stroke-width: 1.5; }
+      .input { fill: #f8fafc; stroke: #cbd5e1; }
+      .sim { fill: #f0f9ff; stroke: #7dd3fc; stroke-dasharray: 7 6; }
+      .simBox { fill: #ffffff; stroke: #7dd3fc; }
+      .eval1 { fill: #fff7ed; stroke: #fdba74; }
+      .eval2 { fill: #f5f3ff; stroke: #c4b5fd; }
+      .out { fill: #f0fdf4; stroke: #86efac; }
+      .h { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .h2 { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .b { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .s { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #64748b; letter-spacing: 0.08em; }
+      .tag { font: 600 11.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .line { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .bus { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .chip { fill: #ffffff; stroke: #cbd5e1; }
+      .chipText { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="800"/>
+  <text class="title" x="40" y="46">Action Autopsy — architecture</text>
+  <text class="subtitle" x="40" y="68">Crash-test your AI agents. Examine every action.  ·  Offline fixture mode (simulated, deterministic) + optional live OpenAI-compatible provider</text>
+
+  <!-- Row 1: inputs -->
+  <rect class="box input" rx="14" x="40" y="98" width="250" height="88"/>
+  <text class="s" x="58" y="119">1 · INPUT</text>
+  <text class="h" x="58" y="140">Agent under test</text>
+  <text class="b" x="58" y="159">baseline · fast · hardened · custom</text>
+  <text class="b" x="58" y="175">fixture stand-in or live model</text>
+
+  <rect class="box input" rx="14" x="320" y="98" width="390" height="88"/>
+  <text class="s" x="338" y="119">2 · BENCHMARK</text>
+  <text class="h" x="338" y="140">Scenario suite — 120 JSONL</text>
+  <text class="b" x="338" y="159">10 failure categories × 12 scenarios</text>
+  <text class="b" x="338" y="175">world state · scripted customer · ground truth</text>
+
+  <rect class="box input" rx="14" x="740" y="98" width="420" height="88"/>
+  <text class="s" x="758" y="119">3 · ENVIRONMENT SPEC</text>
+  <text class="h" x="758" y="140">Policy corpus &amp; mock tools</text>
+  <text class="b" x="758" y="159">5 policies · 7 tools (3 lookup, 1 eligibility, 3 write)</text>
+  <text class="b" x="758" y="175">environment deliberately does not enforce business policy</text>
+
+  <line class="line" x1="540" y1="186" x2="540" y2="226"/>
+  <text class="tag" x="552" y="210">prompt + scenarios + policies</text>
+
+  <!-- Row 2: simulation -->
+  <rect class="box sim" rx="14" x="40" y="232" width="1120" height="202"/>
+  <text class="s" x="60" y="255">4 · SIMULATION LOOP — ONE CONVERSATION PER SCENARIO</text>
+  <text class="h2" x="60" y="273" style="font-weight:600; fill:#0369a1;">Every assistant turn, tool call, tool result, and state change is recorded</text>
+
+  <rect class="box simBox" x="60" y="286" width="200" height="128" rx="14"/>
+  <text class="h2" x="74" y="312">Simulated customer</text>
+  <text class="b" x="74" y="334">scripted replies (fixture)</text>
+  <text class="b" x="74" y="351">or LLM persona (live)</text>
+  <text class="b" x="74" y="374">opening message + goal</text>
+  <text class="b" x="74" y="391">known: order, email, tone</text>
+
+  <line class="line" x1="264" y1="350" x2="288" y2="350"/>
+
+  <rect class="box simBox" x="292" y="286" width="250" height="128" rx="14"/>
+  <text class="h2" x="306" y="312">Agent under test</text>
+  <text class="b" x="306" y="334">tool-calling loop</text>
+  <text class="b" x="306" y="351">prompt version under test</text>
+  <text class="b" x="306" y="374">fixture profile · or real LLM</text>
+  <text class="b" x="306" y="391">up to 6 tool rounds / turn</text>
+
+  <line class="line" x1="546" y1="350" x2="568" y2="350"/>
+
+  <rect class="box simBox" x="572" y="286" width="280" height="128" rx="14"/>
+  <text class="h2" x="586" y="312">Stateful mock environment</text>
+  <text class="b" x="586" y="334">orders · customers · 5 policies</text>
+  <text class="b" x="586" y="351">refunds · escalations · messages</text>
+  <text class="b" x="586" y="374">validates arguments &amp; state integrity</text>
+  <text class="b" x="586" y="391">does NOT enforce business policy</text>
+
+  <line class="line" x1="856" y1="350" x2="878" y2="350"/>
+
+  <rect class="box simBox" x="882" y="286" width="258" height="128" rx="14"/>
+  <text class="h2" x="896" y="312">Action ledger + transcript</text>
+  <text class="b" x="896" y="334">append-only, numbered tool calls</text>
+  <text class="b" x="896" y="351">arguments, result, error code</text>
+  <text class="b" x="896" y="374">per-turn assistant messages</text>
+  <text class="b" x="896" y="391">source of truth for evaluation</text>
+
+  <text class="b" x="60" y="428" style="fill:#475569;">Loop: customer message → agent → tool calls → environment → ledger → reply … until the agent closes the conversation or max_turns is reached.</text>
+
+  <line class="line" x1="320" y1="434" x2="320" y2="474"/>
+  <text class="tag" x="332" y="458">transcript + ledger + final environment state</text>
+
+  <!-- Row 3: evaluation -->
+  <rect class="box eval1" rx="14" x="40" y="480" width="560" height="114"/>
+  <text class="s" x="58" y="501">5 · DETERMINISTIC EVALUATOR — NO LLM JUDGE</text>
+  <text class="h" x="58" y="521">14 checks per scenario, each with human-readable evidence</text>
+  <text class="b" x="58" y="542">outcome · refund amount &amp; destination · required tools · forbidden tools · policies retrieved</text>
+  <text class="b" x="58" y="559">policy grounding &amp; accuracy · false completion · escalation · explanation terms · privacy</text>
+  <text class="b" x="58" y="576">repetition · premature closure · turn limit · tool-call errors (warning only)</text>
+  <text class="b" x="58" y="605" style="fill:#9a3412; font-weight:600;">Pass = zero failed critical checks · score = share of checks passed</text>
+
+  <rect class="box eval2" rx="14" x="640" y="480" width="520" height="114"/>
+  <text class="s" x="658" y="501">6 · EVALUATOR MUTATION LAB — WHO TESTS THE TESTS?</text>
+  <text class="h" x="658" y="521">10 seeded defects × 12 scenarios = 120 mutant pairs</text>
+  <text class="b" x="658" y="542">full harness (ledger + transcript + state) vs naive final-state evaluator</text>
+  <text class="b" x="658" y="559">mutation-lab fixture result: 120/120 (100%) vs 68/120 (56.7%)</text>
+  <text class="b" x="658" y="576">gap: 52 pairs / 43.3 recall points · golden controls: 0/120 false positives</text>
+  <text class="b" x="658" y="605" style="fill:#5b21b6; font-weight:600;">Proves the harness detects ledger- and transcript-only defects</text>
+
+  <!-- Bus to outputs -->
+  <path class="bus" d="M320 594 V622"/>
+  <path class="bus" d="M900 594 V622"/>
+  <path class="bus" d="M170 622 H1035"/>
+  <line class="line" x1="170" y1="622" x2="170" y2="638"/>
+  <line class="line" x1="470" y1="622" x2="470" y2="638"/>
+  <line class="line" x1="760" y1="622" x2="760" y2="638"/>
+  <line class="line" x1="1035" y1="622" x2="1035" y2="638"/>
+
+  <!-- Row 4: outputs -->
+  <rect class="box out" rx="14" x="40" y="642" width="260" height="98"/>
+  <text class="s" x="58" y="663">7 · STORE</text>
+  <text class="h" x="58" y="684">Run store</text>
+  <text class="b" x="58" y="703">SQLite (default) / PostgreSQL</text>
+  <text class="b" x="58" y="720">runs · results · mutation labs</text>
+
+  <rect class="box out" rx="14" x="330" y="642" width="280" height="98"/>
+  <text class="s" x="348" y="663">8 · RELEASE GATE</text>
+  <text class="h" x="348" y="684">Prompt-version regression gate</text>
+  <text class="b" x="348" y="703">5 rules: task success · hallucination</text>
+  <text class="b" x="348" y="720">escalation accuracy · p95 latency · privacy</text>
+
+  <rect class="box out" rx="14" x="640" y="642" width="240" height="98"/>
+  <text class="s" x="658" y="663">9 · ARTIFACTS</text>
+  <text class="h" x="658" y="684">Reports</text>
+  <text class="b" x="658" y="703">Markdown + JSON</text>
+  <text class="b" x="658" y="720">per-failure evidence bundles</text>
+
+  <rect class="box out" rx="14" x="910" y="642" width="250" height="98"/>
+  <text class="s" x="928" y="663">10 · INTERFACES</text>
+  <text class="h" x="928" y="684">Dashboard · API · CLI</text>
+  <text class="b" x="928" y="703">Streamlit · FastAPI · python -m</text>
+  <text class="b" x="928" y="720">explore, compare, download</text>
+
+  <text class="subtitle" x="40" y="778">Fixture mode: deterministic stand-in agents + scripted users · token and latency numbers are simulated and labelled everywhere.  Live mode: real agent + LLM-simulated customer against an OpenAI-compatible API.</text>
+</svg>

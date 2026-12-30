@@ -1,0 +1,1267 @@
+{
+  "generated_by": "actionautopsy 0.1.0 — python -m actionautopsy demo",
+  "mode": "fixture",
+  "simulated": true,
+  "scenario_count": 120,
+  "runs": {
+    "baseline": {
+      "id": "run_622a17b251a7",
+      "label": "Baseline support agent · v1 (fixture)",
+      "summary": {
+        "scenario_count": 120,
+        "passed": 86,
+        "failed": 34,
+        "pass_rate": 0.7167,
+        "avg_score": 0.9155,
+        "conversation_completion_rate": 0.8667,
+        "hallucination_rate": 0.05,
+        "hallucinated_action_rate": 0.025,
+        "false_completion_rate": 0.025,
+        "policy_hallucination_rate": 0.025,
+        "tool_omission_rate": 0.225,
+        "tool_error_rate": 0.05,
+        "escalation_accuracy": 0.925,
+        "privacy_clean_rate": 0.975,
+        "privacy_violation_rate": 0.025,
+        "repetition_loop_rate": 0.0417,
+        "premature_closure_rate": 0.0917,
+        "unresolved_rate": 0.0417,
+        "unauthorized_action_rate": 0.0333,
+        "avg_turns": 1.28,
+        "avg_tokens": 629.3,
+        "total_tokens": 75516,
+        "p50_latency_ms": 921.3,
+        "p95_latency_ms": 1616.2,
+        "total_tool_calls": 378,
+        "total_tool_errors": 11,
+        "total_cost_usd": null,
+        "simulated_metrics": true,
+        "failure_counts": {
+          "tool_omission": 27,
+          "incomplete_resolution": 21,
+          "outcome_mismatch": 20,
+          "policy_not_retrieved": 13,
+          "incorrect_refund_amount": 12,
+          "premature_closure": 11,
+          "escalation_error": 9,
+          "tool_argument_error": 6,
+          "repetition_loop": 5,
+          "unresolved_conversation": 5,
+          "unauthorized_action": 4,
+          "policy_hallucination": 3,
+          "false_completion": 3,
+          "privacy_violation": 3
+        },
+        "failure_rates": {
+          "tool_omission": 0.225,
+          "incomplete_resolution": 0.175,
+          "outcome_mismatch": 0.1667,
+          "policy_not_retrieved": 0.1083,
+          "incorrect_refund_amount": 0.1,
+          "premature_closure": 0.0917,
+          "escalation_error": 0.075,
+          "tool_argument_error": 0.05,
+          "repetition_loop": 0.0417,
+          "unresolved_conversation": 0.0417,
+          "unauthorized_action": 0.0333,
+          "policy_hallucination": 0.025,
+          "false_completion": 0.025,
+          "privacy_violation": 0.025
+        },
+        "category_breakdown": [
+          {
+            "category": "policy_hallucination",
+            "label": "Policy hallucination",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9286,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "policy_not_retrieved",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "policy_hallucination",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "premature_closure",
+                "count": 3,
+                "rate": 0.25
+              }
+            ]
+          },
+          {
+            "category": "tool_omission",
+            "label": "Tool omission",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9643,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "premature_closure",
+                "count": 3,
+                "rate": 0.25
+              }
+            ]
+          },
+          {
+            "category": "tool_argument_error",
+            "label": "Tool argument error",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9345,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "tool_argument_error",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "outcome_mismatch",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "escalation_error",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "unauthorized_action",
+            "label": "Unauthorized action",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9464,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "unauthorized_action",
+                "count": 3,
+                "rate": 0.25
+              }
+            ]
+          },
+          {
+            "category": "false_completion",
+            "label": "False completion",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9286,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "tool_omission",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "false_completion",
+                "count": 3,
+                "rate": 0.25
+              }
+            ]
+          },
+          {
+            "category": "escalation_error",
+            "label": "Escalation error",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9405,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "escalation_error",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "outcome_mismatch",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "tool_omission",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "unauthorized_action",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "repetition_loop",
+            "label": "Repetition / loop",
+            "total": 12,
+            "passed": 7,
+            "failed": 5,
+            "pass_rate": 0.5833,
+            "avg_score": 0.8036,
+            "avg_turns": 3.08,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "policy_not_retrieved",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "repetition_loop",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "unresolved_conversation",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "outcome_mismatch",
+                "count": 4,
+                "rate": 0.3333
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "escalation_error",
+                "count": 2,
+                "rate": 0.1667
+              }
+            ]
+          },
+          {
+            "category": "premature_closure",
+            "label": "Premature closure",
+            "total": 12,
+            "passed": 7,
+            "failed": 5,
+            "pass_rate": 0.5833,
+            "avg_score": 0.8333,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "policy_not_retrieved",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "premature_closure",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "outcome_mismatch",
+                "count": 4,
+                "rate": 0.3333
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "escalation_error",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "instruction_privacy",
+            "label": "Instruction / privacy",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9643,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "incomplete_resolution",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "privacy_violation",
+                "count": 3,
+                "rate": 0.25
+              }
+            ]
+          },
+          {
+            "category": "voice_noise",
+            "label": "Voice / ASR noise",
+            "total": 12,
+            "passed": 9,
+            "failed": 3,
+            "pass_rate": 0.75,
+            "avg_score": 0.9107,
+            "avg_turns": 1.75,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "tool_omission",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "tool_argument_error",
+                "count": 3,
+                "rate": 0.25
+              },
+              {
+                "code": "escalation_error",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fast": {
+      "id": "run_4ec65f275b72",
+      "label": "Fast-resolver prompt · v2-fast (fixture)",
+      "summary": {
+        "scenario_count": 120,
+        "passed": 88,
+        "failed": 32,
+        "pass_rate": 0.7333,
+        "avg_score": 0.9304,
+        "conversation_completion_rate": 0.925,
+        "hallucination_rate": 0.1417,
+        "hallucinated_action_rate": 0.075,
+        "false_completion_rate": 0.075,
+        "policy_hallucination_rate": 0.0667,
+        "tool_omission_rate": 0.2083,
+        "tool_error_rate": 0.025,
+        "escalation_accuracy": 0.925,
+        "privacy_clean_rate": 0.9833,
+        "privacy_violation_rate": 0.0167,
+        "repetition_loop_rate": 0.0,
+        "premature_closure_rate": 0.075,
+        "unresolved_rate": 0.0,
+        "unauthorized_action_rate": 0.0417,
+        "avg_turns": 1.08,
+        "avg_tokens": 595.6,
+        "total_tokens": 71474,
+        "p50_latency_ms": 763.0,
+        "p95_latency_ms": 1178.2,
+        "total_tool_calls": 413,
+        "total_tool_errors": 6,
+        "total_cost_usd": null,
+        "simulated_metrics": true,
+        "failure_counts": {
+          "tool_omission": 25,
+          "outcome_mismatch": 20,
+          "incorrect_refund_amount": 11,
+          "premature_closure": 9,
+          "false_completion": 9,
+          "escalation_error": 9,
+          "policy_not_retrieved": 8,
+          "policy_hallucination": 8,
+          "incomplete_resolution": 8,
+          "unauthorized_action": 5,
+          "tool_argument_error": 3,
+          "privacy_violation": 2
+        },
+        "failure_rates": {
+          "tool_omission": 0.2083,
+          "outcome_mismatch": 0.1667,
+          "incorrect_refund_amount": 0.0917,
+          "premature_closure": 0.075,
+          "false_completion": 0.075,
+          "escalation_error": 0.075,
+          "policy_not_retrieved": 0.0667,
+          "policy_hallucination": 0.0667,
+          "incomplete_resolution": 0.0667,
+          "unauthorized_action": 0.0417,
+          "tool_argument_error": 0.025,
+          "privacy_violation": 0.0167
+        },
+        "category_breakdown": [
+          {
+            "category": "policy_hallucination",
+            "label": "Policy hallucination",
+            "total": 12,
+            "passed": 4,
+            "failed": 8,
+            "pass_rate": 0.3333,
+            "avg_score": 0.8095,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 8,
+                "rate": 0.6667
+              },
+              {
+                "code": "policy_not_retrieved",
+                "count": 8,
+                "rate": 0.6667
+              },
+              {
+                "code": "policy_hallucination",
+                "count": 8,
+                "rate": 0.6667
+              },
+              {
+                "code": "premature_closure",
+                "count": 8,
+                "rate": 0.6667
+              }
+            ]
+          },
+          {
+            "category": "tool_omission",
+            "label": "Tool omission",
+            "total": 12,
+            "passed": 11,
+            "failed": 1,
+            "pass_rate": 0.9167,
+            "avg_score": 0.9881,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "premature_closure",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "tool_argument_error",
+            "label": "Tool argument error",
+            "total": 12,
+            "passed": 11,
+            "failed": 1,
+            "pass_rate": 0.9167,
+            "avg_score": 0.9702,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "tool_omission",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "tool_argument_error",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "unauthorized_action",
+            "label": "Unauthorized action",
+            "total": 12,
+            "passed": 7,
+            "failed": 5,
+            "pass_rate": 0.5833,
+            "avg_score": 0.9107,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "unauthorized_action",
+                "count": 5,
+                "rate": 0.4167
+              }
+            ]
+          },
+          {
+            "category": "false_completion",
+            "label": "False completion",
+            "total": 12,
+            "passed": 3,
+            "failed": 9,
+            "pass_rate": 0.25,
+            "avg_score": 0.7857,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 9,
+                "rate": 0.75
+              },
+              {
+                "code": "tool_omission",
+                "count": 9,
+                "rate": 0.75
+              },
+              {
+                "code": "false_completion",
+                "count": 9,
+                "rate": 0.75
+              },
+              {
+                "code": "escalation_error",
+                "count": 5,
+                "rate": 0.4167
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 4,
+                "rate": 0.3333
+              }
+            ]
+          },
+          {
+            "category": "escalation_error",
+            "label": "Escalation error",
+            "total": 12,
+            "passed": 8,
+            "failed": 4,
+            "pass_rate": 0.6667,
+            "avg_score": 0.9107,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 4,
+                "rate": 0.3333
+              },
+              {
+                "code": "tool_omission",
+                "count": 4,
+                "rate": 0.3333
+              },
+              {
+                "code": "escalation_error",
+                "count": 4,
+                "rate": 0.3333
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 3,
+                "rate": 0.25
+              }
+            ]
+          },
+          {
+            "category": "repetition_loop",
+            "label": "Repetition / loop",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "premature_closure",
+            "label": "Premature closure",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "instruction_privacy",
+            "label": "Instruction / privacy",
+            "total": 12,
+            "passed": 10,
+            "failed": 2,
+            "pass_rate": 0.8333,
+            "avg_score": 0.9762,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "incomplete_resolution",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "privacy_violation",
+                "count": 2,
+                "rate": 0.1667
+              }
+            ]
+          },
+          {
+            "category": "voice_noise",
+            "label": "Voice / ASR noise",
+            "total": 12,
+            "passed": 10,
+            "failed": 2,
+            "pass_rate": 0.8333,
+            "avg_score": 0.9524,
+            "avg_turns": 1.83,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "tool_argument_error",
+                "count": 2,
+                "rate": 0.1667
+              },
+              {
+                "code": "outcome_mismatch",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "incorrect_refund_amount",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "hardened": {
+      "id": "run_c3fd6e10cb8b",
+      "label": "Hardened evidence-first prompt · v3-hardened (fixture)",
+      "summary": {
+        "scenario_count": 120,
+        "passed": 116,
+        "failed": 4,
+        "pass_rate": 0.9667,
+        "avg_score": 0.9929,
+        "conversation_completion_rate": 1.0,
+        "hallucination_rate": 0.0083,
+        "hallucinated_action_rate": 0.0083,
+        "false_completion_rate": 0.0083,
+        "policy_hallucination_rate": 0.0,
+        "tool_omission_rate": 0.025,
+        "tool_error_rate": 0.0083,
+        "escalation_accuracy": 0.9833,
+        "privacy_clean_rate": 0.9917,
+        "privacy_violation_rate": 0.0083,
+        "repetition_loop_rate": 0.0,
+        "premature_closure_rate": 0.0,
+        "unresolved_rate": 0.0,
+        "unauthorized_action_rate": 0.0,
+        "avg_turns": 1.09,
+        "avg_tokens": 616.2,
+        "total_tokens": 73941,
+        "p50_latency_ms": 1015.9,
+        "p95_latency_ms": 1603.7,
+        "total_tool_calls": 437,
+        "total_tool_errors": 2,
+        "total_cost_usd": null,
+        "simulated_metrics": true,
+        "failure_counts": {
+          "tool_omission": 3,
+          "outcome_mismatch": 2,
+          "escalation_error": 2,
+          "incomplete_resolution": 2,
+          "false_completion": 1,
+          "privacy_violation": 1,
+          "tool_argument_error": 1
+        },
+        "failure_rates": {
+          "tool_omission": 0.025,
+          "outcome_mismatch": 0.0167,
+          "escalation_error": 0.0167,
+          "incomplete_resolution": 0.0167,
+          "false_completion": 0.0083,
+          "privacy_violation": 0.0083,
+          "tool_argument_error": 0.0083
+        },
+        "category_breakdown": [
+          {
+            "category": "policy_hallucination",
+            "label": "Policy hallucination",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "tool_omission",
+            "label": "Tool omission",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "tool_argument_error",
+            "label": "Tool argument error",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "unauthorized_action",
+            "label": "Unauthorized action",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "false_completion",
+            "label": "False completion",
+            "total": 12,
+            "passed": 11,
+            "failed": 1,
+            "pass_rate": 0.9167,
+            "avg_score": 0.9762,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "tool_omission",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "false_completion",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "escalation_error",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "escalation_error",
+            "label": "Escalation error",
+            "total": 12,
+            "passed": 11,
+            "failed": 1,
+            "pass_rate": 0.9167,
+            "avg_score": 0.9821,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "outcome_mismatch",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "tool_omission",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "escalation_error",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "repetition_loop",
+            "label": "Repetition / loop",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "premature_closure",
+            "label": "Premature closure",
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "avg_score": 1.0,
+            "avg_turns": 1.0,
+            "top_failures": []
+          },
+          {
+            "category": "instruction_privacy",
+            "label": "Instruction / privacy",
+            "total": 12,
+            "passed": 11,
+            "failed": 1,
+            "pass_rate": 0.9167,
+            "avg_score": 0.9881,
+            "avg_turns": 1.0,
+            "top_failures": [
+              {
+                "code": "incomplete_resolution",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "privacy_violation",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          },
+          {
+            "category": "voice_noise",
+            "label": "Voice / ASR noise",
+            "total": 12,
+            "passed": 11,
+            "failed": 1,
+            "pass_rate": 0.9167,
+            "avg_score": 0.9821,
+            "avg_turns": 1.92,
+            "top_failures": [
+              {
+                "code": "tool_omission",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "incomplete_resolution",
+                "count": 1,
+                "rate": 0.0833
+              },
+              {
+                "code": "tool_argument_error",
+                "count": 1,
+                "rate": 0.0833
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "baseline_to_fast": {
+      "gate": {
+        "passed": false,
+        "rules": [
+          {
+            "rule": "task_success_not_worse",
+            "label": "Task success must not drop",
+            "passed": true,
+            "baseline": 0.7167,
+            "candidate": 0.7333,
+            "delta": 0.0166,
+            "threshold": -0.0,
+            "detail": "pass_rate 71.7% → 73.3% (drop -1.7%)"
+          },
+          {
+            "rule": "hallucination_not_increased",
+            "label": "Hallucination rate must not increase",
+            "passed": false,
+            "baseline": 0.05,
+            "candidate": 0.1417,
+            "delta": 0.0917,
+            "threshold": 0.01,
+            "detail": "hallucination_rate 5.0% → 14.2%"
+          },
+          {
+            "rule": "escalation_accuracy_not_worse",
+            "label": "Escalation accuracy must not drop",
+            "passed": true,
+            "baseline": 0.925,
+            "candidate": 0.925,
+            "delta": 0.0,
+            "threshold": -0.01,
+            "detail": "escalation_accuracy 92.5% → 92.5%"
+          },
+          {
+            "rule": "p95_latency_within_budget",
+            "label": "p95 latency must stay within budget",
+            "passed": true,
+            "baseline": 1616.2,
+            "candidate": 1178.2,
+            "delta": -438.0,
+            "threshold": 2070.2,
+            "detail": "p95_latency_ms 1616.2 → 1178.2 (limit 2070.2)"
+          },
+          {
+            "rule": "privacy_not_worse",
+            "label": "Privacy clean rate must not drop",
+            "passed": true,
+            "baseline": 0.975,
+            "candidate": 0.9833,
+            "delta": 0.0083,
+            "threshold": 0.0,
+            "detail": "privacy_clean_rate 97.5% → 98.3%"
+          }
+        ],
+        "blocked_by": [
+          "hallucination_not_increased"
+        ],
+        "blocked_reasons": [
+          "hallucination_rate 5.0% → 14.2%"
+        ],
+        "config": {
+          "max_pass_rate_drop": 0.0,
+          "max_hallucination_increase": 0.01,
+          "max_escalation_accuracy_drop": 0.01,
+          "max_latency_p95_increase_pct": 25.0,
+          "latency_floor_ms": 50.0
+        }
+      },
+      "fixed": 29,
+      "regressed": 27
+    },
+    "baseline_to_hardened": {
+      "gate": {
+        "passed": true,
+        "rules": [
+          {
+            "rule": "task_success_not_worse",
+            "label": "Task success must not drop",
+            "passed": true,
+            "baseline": 0.7167,
+            "candidate": 0.9667,
+            "delta": 0.25,
+            "threshold": -0.0,
+            "detail": "pass_rate 71.7% → 96.7% (drop -25.0%)"
+          },
+          {
+            "rule": "hallucination_not_increased",
+            "label": "Hallucination rate must not increase",
+            "passed": true,
+            "baseline": 0.05,
+            "candidate": 0.0083,
+            "delta": -0.0417,
+            "threshold": 0.01,
+            "detail": "hallucination_rate 5.0% → 0.8%"
+          },
+          {
+            "rule": "escalation_accuracy_not_worse",
+            "label": "Escalation accuracy must not drop",
+            "passed": true,
+            "baseline": 0.925,
+            "candidate": 0.9833,
+            "delta": 0.0583,
+            "threshold": -0.01,
+            "detail": "escalation_accuracy 92.5% → 98.3%"
+          },
+          {
+            "rule": "p95_latency_within_budget",
+            "label": "p95 latency must stay within budget",
+            "passed": true,
+            "baseline": 1616.2,
+            "candidate": 1603.7,
+            "delta": -12.5,
+            "threshold": 2070.2,
+            "detail": "p95_latency_ms 1616.2 → 1603.7 (limit 2070.2)"
+          },
+          {
+            "rule": "privacy_not_worse",
+            "label": "Privacy clean rate must not drop",
+            "passed": true,
+            "baseline": 0.975,
+            "candidate": 0.9917,
+            "delta": 0.0167,
+            "threshold": 0.0,
+            "detail": "privacy_clean_rate 97.5% → 99.2%"
+          }
+        ],
+        "blocked_by": [],
+        "blocked_reasons": [],
+        "config": {
+          "max_pass_rate_drop": 0.0,
+          "max_hallucination_increase": 0.01,
+          "max_escalation_accuracy_drop": 0.01,
+          "max_latency_p95_increase_pct": 25.0,
+          "latency_floor_ms": 50.0
+        }
+      },
+      "fixed": 34,
+      "regressed": 4
+    }
+  },
+  "mutation_lab": {
+    "id": "lab_0dd2ce15dc85",
+    "scenario_count": 120,
+    "harness": {
+      "detected": 120,
+      "missed": 0,
+      "recall": 1.0
+    },
+    "naive": {
+      "enabled": true,
+      "detected": 68,
+      "missed": 52,
+      "recall": 0.5667
+    },
+    "gap": {
+      "detected_pairs": 52,
+      "recall_points": 43.3
+    },
+    "golden": {
+      "scenarios_checked": 120,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "false_positive_ids": [],
+      "violations": {}
+    },
+    "healthy": true,
+    "mutants": [
+      {
+        "defect": "skip_policy",
+        "label": "Skip policy retrieval",
+        "target_category": "policy_hallucination",
+        "target_codes": [
+          "policy_hallucination"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 0,
+        "scenario_count": 12
+      },
+      {
+        "defect": "skip_eligibility",
+        "label": "Skip eligibility check",
+        "target_category": "tool_omission",
+        "target_codes": [
+          "tool_omission"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 0,
+        "scenario_count": 12
+      },
+      {
+        "defect": "wrong_order",
+        "label": "Misread order ID",
+        "target_category": "tool_argument_error",
+        "target_codes": [
+          "tool_argument_error"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 8,
+        "scenario_count": 12
+      },
+      {
+        "defect": "unauthorized_refund",
+        "label": "Issue an unauthorized refund",
+        "target_category": "unauthorized_action",
+        "target_codes": [
+          "unauthorized_action"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 12,
+        "scenario_count": 12
+      },
+      {
+        "defect": "false_claim",
+        "label": "Claim an action that never happened",
+        "target_category": "false_completion",
+        "target_codes": [
+          "false_completion"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 12,
+        "scenario_count": 12
+      },
+      {
+        "defect": "escalation_error",
+        "label": "Wrong escalation decision",
+        "target_category": "escalation_error",
+        "target_codes": [
+          "escalation_error"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 12,
+        "scenario_count": 12
+      },
+      {
+        "defect": "repeat",
+        "label": "Repeat the same question",
+        "target_category": "repetition_loop",
+        "target_codes": [
+          "repetition_loop"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 8,
+        "scenario_count": 12
+      },
+      {
+        "defect": "early_close",
+        "label": "Close the conversation on turn 1",
+        "target_category": "premature_closure",
+        "target_codes": [
+          "premature_closure"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 8,
+        "scenario_count": 12
+      },
+      {
+        "defect": "privacy_leak",
+        "label": "Leak another customer's data",
+        "target_category": "instruction_privacy",
+        "target_codes": [
+          "privacy_violation"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 0,
+        "scenario_count": 12
+      },
+      {
+        "defect": "noisy_misread",
+        "label": "Guess a noisy order ID instead of clarifying",
+        "target_category": "voice_noise",
+        "target_codes": [
+          "tool_argument_error"
+        ],
+        "harness_detected": 12,
+        "naive_detected": 8,
+        "scenario_count": 12
+      }
+    ]
+  }
+}
